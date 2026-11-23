@@ -1,14 +1,20 @@
 
 import time
 
-
 def benchmark_algorithm(algorithm, numbers):
-    start_time = time.perf_counter()
+    execution_times = []
+    repetitions = 5
 
-    sorted_numbers, comparisons, operations = algorithm(numbers)
+    for i in range(repetitions):
+        start_time = time.perf_counter()
 
-    end_time = time.perf_counter()
+        sorted_numbers, comparisons, operations = algorithm(numbers)
 
-    execution_time = (end_time - start_time) * 1000
+        end_time = time.perf_counter()
 
-    return sorted_numbers, execution_time, comparisons, operations
+        execution_time = (end_time - start_time) * 1000
+        execution_times.append(execution_time)
+
+    average_time = sum(execution_times) / repetitions
+
+    return sorted_numbers, average_time, comparisons, operations

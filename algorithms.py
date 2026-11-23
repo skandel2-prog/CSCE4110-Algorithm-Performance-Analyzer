@@ -126,7 +126,8 @@ def merge_sort(arr):
 
     return sorted_numbers, comparisons, movements
 
-# quick sort algorithm
+
+# Quick Sort Algorithm
 
 def quick_sort(arr):
     numbers = arr.copy()
@@ -160,13 +161,17 @@ def quick_sort(arr):
         return pivot_index
 
     def quick_sort_recursive(low, high):
-        if low < high:
+        while low < high:
             pivot_index = partition(low, high)
 
-            quick_sort_recursive(low, pivot_index - 1)
-            quick_sort_recursive(pivot_index + 1, high)
+            # Recursively process the smaller partition
+            if pivot_index - low < high - pivot_index:
+                quick_sort_recursive(low, pivot_index - 1)
+                low = pivot_index + 1
+            else:
+                quick_sort_recursive(pivot_index + 1, high)
+                high = pivot_index - 1
 
     quick_sort_recursive(0, len(numbers) - 1)
 
     return numbers, comparisons, swaps
-
