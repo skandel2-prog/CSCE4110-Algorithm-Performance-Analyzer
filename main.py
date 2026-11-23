@@ -75,18 +75,28 @@ print("Sorted:", sorted_data)
 print("Reverse Sorted:", reverse_data)
 
 
+
 from benchmark import benchmark_algorithm
 
-print("\n--- Benchmark Test ---")
+print("\n--- Benchmark Test: All Algorithms ---")
 
 test_numbers = generate_random_data(100)
 
-sorted_numbers, execution_time, comparisons, operations = (
-    benchmark_algorithm(bubble_sort, test_numbers)
-)
+algorithms = [
+    ("Bubble Sort", bubble_sort),
+    ("Selection Sort", selection_sort),
+    ("Insertion Sort", insertion_sort),
+    ("Merge Sort", merge_sort),
+    ("Quick Sort", quick_sort)
+]
 
-print("Algorithm: Bubble Sort")
-print("Dataset Size:", len(test_numbers))
-print("Execution Time:", round(execution_time, 4), "ms")
-print("Comparisons:", comparisons)
-print("Swaps:", operations)
+for name, algorithm in algorithms:
+    sorted_numbers, execution_time, comparisons, operations = (
+        benchmark_algorithm(algorithm, test_numbers)
+    )
+
+    print("\nAlgorithm:", name)
+    print("Dataset Size:", len(test_numbers))
+    print("Execution Time:", round(execution_time, 4), "ms")
+    print("Comparisons:", comparisons)
+    print("Operations:", operations)
